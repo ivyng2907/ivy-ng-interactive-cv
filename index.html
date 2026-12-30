@@ -87,18 +87,19 @@
     <footer>Contact details intentionally omitted. <a href="https://www.linkedin.com/in/ivy-ng-b476a82" target="_blank" rel="noopener noreferrer">LinkedIn profile</a></footer>
   </main>
   <script>
-    // Replace this placeholder before sharing. A client-side password is not confidential.
-    const ACCESS_PASSWORD = "REPLACE_WITH_YOUR_PASSWORD";
+    const ACCESS_PASSWORD_SHA256 = "4b99e6d7283078a57a4c77767a6f740ff17a3bc1db5e960c0ca7d450377ea99e";
     const accessInput = document.getElementById("passphrase");
     const accessStatus = document.getElementById("access-status");
     const experience = document.getElementById("experience");
-    const unlock = () => {
-      if (accessInput.value === ACCESS_PASSWORD && ACCESS_PASSWORD !== "REPLACE_WITH_YOUR_PASSWORD") {
+    const unlock = async () => {
+      const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(accessInput.value));
+      const enteredHash = [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, "0")).join("");
+      if (enteredHash === ACCESS_PASSWORD_SHA256) {
         experience.classList.remove("hidden");
         document.querySelector(".access").classList.add("hidden");
         document.getElementById("tab-mh").focus();
       } else {
-        accessStatus.textContent = ACCESS_PASSWORD === "REPLACE_WITH_YOUR_PASSWORD" ? "Set ACCESS_PASSWORD in index.html before using the password prompt." : "That password did not match. Please try again.";
+        accessStatus.textContent = "That password did not match. Please try again.";
         accessStatus.classList.add("error");
       }
     };
