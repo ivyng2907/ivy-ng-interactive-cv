@@ -3,7 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="description" content="Ivy Ng — strategy, transformation and business development leader across APAC and global roles.">
   <title>Ivy Ng — Interactive CV</title>
   <style>
@@ -63,12 +62,8 @@
       <div class="hero-side"><strong>Leadership highlights</strong><p>54-country programme · 30-person team<br>SGD20M enterprise deal<br>New market development across AMEA</p><strong style="margin-top:18px">Industries</strong><p>Advanced manufacturing · Cleantech · Technology · Healthcare · Consumer</p></div>
     </section>
 
-    <section class="access" aria-labelledby="access-title">
-      <div class="access-row"><div class="field"><label id="access-title" for="passphrase">Enter the access password to browse and search the experience tabs</label><input id="passphrase" type="password" autocomplete="current-password" placeholder="Password" aria-describedby="access-hint access-status"></div><button id="unlock" type="button">Unlock CV</button></div>
-      <p class="hint" id="access-hint">This is a convenience prompt, not secure access control. The CV is public and its contents can be inspected in the page source.</p><p class="status" id="access-status" role="status" aria-live="polite"></p>
-    </section>
 
-    <section id="experience" class="hidden" aria-label="Experience and credentials">
+    <section id="experience" aria-label="Experience and credentials">
       <div class="toolbar"><h2>Explore experience</h2><div class="search"><label class="hidden" for="search">Search the CV</label><input id="search" type="search" placeholder="Search roles, skills or industries…" aria-label="Search the CV"></div></div>
       <div class="tabs" role="tablist" aria-label="CV sections">
         <button class="tab" id="tab-mh" role="tab" aria-selected="true" aria-controls="panel-mh" tabindex="0">MANN+HUMMEL</button>
@@ -87,24 +82,6 @@
     <footer>Contact details intentionally omitted. <a href="https://www.linkedin.com/in/ivy-ng-b476a82" target="_blank" rel="noopener noreferrer">LinkedIn profile</a></footer>
   </main>
   <script>
-    const ACCESS_PASSWORD_SHA256 = "a990699228ab50dfc426c6dda7f14dbcd0bcd848ddbd7bea64d208044eb6f275";
-    const accessInput = document.getElementById("passphrase");
-    const accessStatus = document.getElementById("access-status");
-    const experience = document.getElementById("experience");
-    const unlock = async () => {
-      const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(accessInput.value));
-      const enteredHash = [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, "0")).join("");
-      if (enteredHash === ACCESS_PASSWORD_SHA256) {
-        experience.classList.remove("hidden");
-        document.querySelector(".access").classList.add("hidden");
-        document.getElementById("tab-mh").focus();
-      } else {
-        accessStatus.textContent = "That password did not match. Please try again.";
-        accessStatus.classList.add("error");
-      }
-    };
-    document.getElementById("unlock").addEventListener("click", unlock);
-    accessInput.addEventListener("keydown", event => { if (event.key === "Enter") unlock(); });
     const tabs = [...document.querySelectorAll('[role="tab"]')];
     function selectTab(tab) {
       tabs.forEach(item => {
